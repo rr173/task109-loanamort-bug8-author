@@ -24,5 +24,5 @@ func (s *Service) Cashflow(ctx context.Context, id string) (CashflowResponse, er
 	if err != nil {
 		return CashflowResponse{}, err
 	}
-	return CashflowResponse{LoanID: id, Future: future, Ledger: ledger, Remaining: future.TotalPrincipal + balance.Outstanding}, nil
+	return CashflowResponse{LoanID: id, Future: future, Ledger: ledger, Remaining: balance.Outstanding}, nil
 }

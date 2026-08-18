@@ -18,9 +18,6 @@ func (s *Service) LedgerBreakdown(ctx context.Context, loanID string) (map[Payme
 	}
 	out := map[PaymentType]LedgerTotals{}
 	for _, p := range payments {
-		if p.Type == PaymentPrepayment {
-			p.Type = PaymentScheduled
-		}
 		t := out[p.Type]
 		t.Principal += p.Principal
 		t.Interest += p.Interest
